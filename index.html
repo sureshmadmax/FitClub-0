@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Club - Your AI Health Coach</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            background: #f8fafb;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: backgroundMove 20s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .primary-btn, .secondary-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            padding: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .phone-screen {
+            background: linear-gradient(180deg, #f0f4ff 0%, #e8f0fe 100%);
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            min-height: 500px;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stats-card h3 {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .progress-bar {
+            background: #e0e7ff;
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            animation: progressAnim 2s ease-in-out infinite;
+        }
+
+        @keyframes progressAnim {
+            0%, 100% { width: 70%; }
+            50% { width: 85%; }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 4rem 2rem;
+            color: white;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* AI Features Section */
+        .ai-features {
+            padding: 5rem 2rem;
+            background: #f8fafb;
+        }
+
+        .ai-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .ai-visual {
+            position: relative;
+        }
+
+        .ai-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: #f8fafb;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            object-fit: cover;
+        }
+
+        .user-info h4 {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-info p {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .testimonial-stats span {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            background: white;
+            color: #333;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .app-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container, .ai-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">💪 Fit Club</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#ai">AI Coach</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+            <a href="userFITCLUB.html" class="cta-btn">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Your AI Health Coach</h1>
+                <p>Personalized diabetes management through AI-powered diet plans, fitness tracking, and real-time coaching. Empowering women and beginners to take control of their health.</p>
+                <div class="hero-buttons">
+                    <a href="#download" class="primary-btn">Start Free Trial</a>
+                    <a href="#features" class="secondary-btn">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="stats-card">
+                            <h3>Today's Glucose</h3>
+                            <div class="stats-value">142 mg/dL</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <h3>Calories Burned</h3>
+                            <div class="stats-value">1,240</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <h3>Water Intake</h3>
+                            <div class="stats-value">6 / 8 Glasses</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3 id="users-count">0</h3>
+                <p>Active Users</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="success-count">0</h3>
+                <p>Success Stories</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="meals-count">0</h3>
+                <p>Meal Plans Created</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="rating-count">0</h3>
+                <p>User Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Powerful Features for Your Health Journey</h2>
+            <p>Everything you need to manage diabetes effectively and live healthier</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Plans</h3>
+                <p>Get personalized diet and workout plans based on your glucose levels, preferences, and health goals. Our AI adapts to your progress.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Real-Time Tracking</h3>
+                <p>Monitor blood sugar, calories, steps, and activity levels in real-time. Connect with wearables for seamless integration.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍽️</div>
+                <h3>Cultural Meal Database</h3>
+                <p>Access thousands of Indian and regional recipes with glycemic index data. Know exactly what you're eating.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏃</div>
+                <h3>Beginner Workouts</h3>
+                <p>Start your fitness journey with guided, low-impact exercises designed specifically for diabetics and beginners.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Community Support</h3>
+                <p>Connect with others on similar journeys. Share progress, recipes, and motivation in a safe, supportive environment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Never miss medications, meals, or workouts. Get intelligent reminders synced with your daily routine.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="ai-features" id="ai">
+        <div class="section-header">
+            <h2>Meet Your AI Health Coach</h2>
+            <p>Cutting-edge artificial intelligence designed for diabetes management</p>
+        </div>
+        <div class="ai-container">
+            <div class="ai-content">
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: #333;">Intelligent. Adaptive. Personal.</h3>
+                <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem; line-height: 1.6;">Our AI analyzes your health data, lifestyle patterns, and preferences to create a truly personalized experience that evolves with you.</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 1rem 0; border-bottom: 1px solid #eee; font-size: 1.1rem;">
+                        <strong style="color: #667eea;">✓</strong> Predictive glucose modeling
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid #eee; font-size: 1.1rem;">
+                        <strong style="color: #667eea;">✓</strong> Meal insulin impact analysis
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid #eee; font-size: 1.1rem;">
+                        <strong style="color: #667eea;">✓</strong> Activity optimization recommendations
+                    </li>
+                    <li style="padding: 1rem 0; font-size: 1.1rem;">
+                        <strong style="color: #667eea;">✓</strong> 24/7 virtual health assistance
+                    </li>
+                </ul>
+            </div>
+            <div class="ai-visual">
+                <div class="ai-card">
+                    <span class="ai-badge">AI Insight</span>
+                    <h4 style="color: #333; margin-bottom: 0.5rem;">Your glucose tends to spike after lunch</h4>
+                    <p style="color: #666;">Try a 15-minute walk after meals to stabilize levels.</p>
+                </div>
+                <div class="ai-card">
+                    <span class="ai-badge">Recommendation</span>
+                    <h4 style="color: #333; margin-bottom: 0.5rem;">Great progress this week!</h4>
+                    <p style="color: #666;">You're 85% more consistent with your routine. Keep it up!</p>
+                </div>
+                <div class="ai-card">
+                    <span class="ai-badge">Meal Suggestion</span>
+                    <h4 style="color: #333; margin-bottom: 0.5rem;">Try: Moong Dal Chilla</h4>
+                    <p style="color: #666;">Low GI, high protein. Perfect for your morning routine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="download">
+        <h2>Ready to Transform Your Health?</h2>
+        <p>Join thousands who've taken control of their diabetes with Fit Club</p>
+        <div class="app-buttons">
+            <a href="#" class="app-btn" onclick="showDemo()">
+                <span style="font-size: 1.5rem;">📱</span>
+                <div>
+                    <div style="font-size: 0.8rem; opacity: 0.7;">Download on the</div>
+                    <div>App Store</div>
+                </div>
+            </a>
+            <a href="#" class="app-btn" onclick="showDemo()">
+                <span style="font-size: 1.5rem;">🤖</span>
+                <div>
+                    <div style="font-size: 0.8rem; opacity: 0.7;">Get it on</div>
+                    <div>Google Play</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>Real People, Real Results</h2>
+            <p>Join thousands who've transformed their lives with Fit Club</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=1" alt="Priya Sharma" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Priya Sharma</h4>
+                        <p>Mumbai, Maharashtra</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Fit Club changed my life! As a working mom with Type 2 diabetes, I struggled to manage my diet. The AI coach understood my schedule and Indian food preferences. Lost 12kg in 4 months!"</p>
+                <div class="testimonial-stats">
+                    <span>📉 HbA1c: 8.2% → 6.1%</span>
+                    <span>⚖️ Weight: -12kg</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="Rajesh Kumar" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Rajesh Kumar</h4>
+                        <p>Delhi, NCR</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"I was skeptical about apps, but Fit Club's beginner-friendly workouts and meal tracking made it so easy. My doctor is impressed with my glucose control!"</p>
+                <div class="testimonial-stats">
+                    <span>📉 Fasting: 180 → 110 mg/dL</span>
+                    <span>💪 Active days: 92%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=9" alt="Sneha Patel" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Sneha Patel</h4>
+                        <p>Ahmedabad, Gujarat</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The regional meal suggestions are fantastic! Finally, an app that understands Gujarati cuisine. The community support keeps me motivated every day."</p>
+                <div class="testimonial-stats">
+                    <span>📉 HbA1c: 7.8% → 6.3%</span>
+                    <span>🎯 Goals hit: 85%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Amit Verma" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Amit Verma</h4>
+                        <p>Bangalore, Karnataka</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Best investment in my health! The AI predictions helped me avoid sugar spikes. I feel energetic and confident again. Highly recommend!"</p>
+                <div class="testimonial-stats">
+                    <span>📉 Post-meal: 220 → 140 mg/dL</span>
+                    <span>⚡ Energy: +85%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=10" alt="Kavita Reddy" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Kavita Reddy</h4>
+                        <p>Hyderabad, Telangana</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"As a beginner, I was nervous about fitness. The gentle workouts and constant encouragement from the AI coach built my confidence. Now I exercise daily!"</p>
+                <div class="testimonial-stats">
+                    <span>💪 Steps: 2000 → 8000/day</span>
+                    <span>⚖️ Weight: -8kg</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=14" alt="Vikram Singh" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Vikram Singh</h4>
+                        <p>Jaipur, Rajasthan</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The medication reminders synced with meal times are brilliant! Never miss my insulin anymore. This app truly understands diabetic needs."</p>
+                <div class="testimonial-stats">
+                    <span>💊 Compliance: 98%</span>
+                    <span>📉 HbA1c: 9.1% → 6.8%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=20" alt="Anjali Desai" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Anjali Desai</h4>
+                        <p>Pune, Maharashtra</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Gestational diabetes was scary, but Fit Club made pregnancy management stress-free. The personalized plans kept both me and baby healthy!"</p>
+                <div class="testimonial-stats">
+                    <span>🤰 Safe pregnancy</span>
+                    <span>📉 Glucose: Controlled</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=15" alt="Karthik Nair" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Karthik Nair</h4>
+                        <p>Kochi, Kerala</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The Kerala meal database is incredible! All my favorite dishes with accurate carb counts. Finally enjoying food without guilt!"</p>
+                <div class="testimonial-stats">
+                    <span>🍽️ Meals tracked: 2000+</span>
+                    <span>📉 HbA1c: 7.5% → 6.2%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=16" alt="Meera Joshi" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Meera Joshi</h4>
+                        <p>Kolkata, West Bengal</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Lost hope after trying 5 different apps. Fit Club's AI actually learns and adapts! The progress tracking keeps me motivated. Thank you!"</p>
+                <div class="testimonial-stats">
+                    <span>📈 Consistency: 89%</span>
+                    <span>⚖️ Weight: -15kg</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=8" alt="Suresh Iyer" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Suresh Iyer</h4>
+                        <p>Chennai, Tamil Nadu</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"At 55, I thought it was too late. Fit Club proved me wrong! Simple interface, powerful features. My kids are proud of my transformation."</p>
+                <div class="testimonial-stats">
+                    <span>📉 Sugar: 195 → 120 mg/dL</span>
+                    <span>💪 Strength: +60%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=23" alt="Pooja Kapoor" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Pooja Kapoor</h4>
+                        <p>Chandigarh, Punjab</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"The community feature is amazing! Connected with others facing similar challenges. We share recipes and celebrate wins together. Love it!"</p>
+                <div class="testimonial-stats">
+                    <span>👥 Community posts: 150+</span>
+                    <span>📉 HbA1c: 8.0% → 6.5%</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="Ravi Gupta" class="user-avatar">
+                    <div class="user-info">
+                        <h4>Ravi Gupta</h4>
+                        <p>Lucknow, Uttar Pradesh</p>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Traveling for work made diabetes management impossible. Fit Club's offline mode and location-based meal suggestions are lifesavers!"</p>
+                <div class="testimonial-stats">
+                    <span>✈️ Cities: 12</span>
+                    <span>📉 Stable glucose</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Fit Club</h3>
+                <p>Empowering lives through AI-powered diabetes management. Your health, our mission.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">💼</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">AI Coach</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Medical Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fit Club. All rights reserved. | Made with ❤️ for better health</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Counter animation
+        function animateCounter(id, target, suffix = '') {
+            let current = 0;
+            const increment = target / 100;
+            const element = document.getElementById(id);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString() + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString() + suffix;
+                }
+            }, 20);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Stats animation on scroll
+        let statsAnimated = false;
+        window.addEventListener('scroll', function() {
+            const statsSection = document.querySelector('.stats');
+            const rect = statsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && !statsAnimated) {
+                animateCounter('users-count', 50000, '+');
+                animateCounter('success-count', 12000, '+');
+                animateCounter('meals-count', 1000000, '+');
+                animateCounter('rating-count', 4.8, '★');
+                statsAnimated = true;
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Demo function
+        function showDemo() {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'flex';
+            setTimeout(() => {
+                loading.style.display = 'none';
+                alert('🎉 Thank you for your interest! The Fit Club app will be available soon on iOS and Android. Sign up on our website to get notified at launch!');
+            }, 1500);
+        }
+
+        // Add hover effect to cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });

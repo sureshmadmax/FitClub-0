@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Club - Diet Items Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-text p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .search-section {
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e7ff;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #e0e7ff;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #e0e7ff;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .category-count {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+
+        .diet-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .diet-item-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diet-item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .diet-item-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .diet-item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .diet-item-card.added {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .diet-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .diet-item-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .diet-item-category {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .add-to-plan-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .add-to-plan-btn:hover {
+            transform: rotate(90deg) scale(1.15);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.5);
+        }
+
+        .add-to-plan-btn.added {
+            background: #22c55e;
+        }
+
+        .diet-nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .nutrition-item {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .nutrition-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+
+        .gi-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .gi-bar {
+            flex: 1;
+            height: 10px;
+            background: #e0e7ff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .gi-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .gi-bar-fill.low {
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        .gi-bar-fill.medium {
+            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .gi-bar-fill.high {
+            background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .gi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 60px;
+        }
+
+        .gi-label.low {
+            color: #22c55e;
+        }
+
+        .gi-label.medium {
+            color: #f59e0b;
+        }
+
+        .gi-label.high {
+            color: #ef4444;
+        }
+
+        .diet-item-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .diet-tag {
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .diet-tag.low-gi {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .diet-tag.high-protein {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .diet-tag.high-fiber {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .diet-tag.low-carb {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .diet-tag.vegetarian {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .diet-tag.vegan {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .floating-cart {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .floating-cart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .cart-count {
+            background: white;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #f8f9fa;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #e9ecef;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nutrition-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .nutrition-detail-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .nutrition-detail-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.3rem;
+        }
+
+        .nutrition-detail-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .benefit-item {
+            background: #f0fdf4;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #22c55e;
+        }
+
+        .cart-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-stats {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem;
+            }
+
+            .header-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .diet-items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .filters {
+                justify-content: center;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .diet-item-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>🥗 Diet Items Library</h1>
+                    <p>Discover diabetes-friendly foods curated by nutrition experts</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-items">47</div>
+                        <div class="stat-label">Total Items</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="low-gi-count">35</div>
+                        <div class="stat-label">Low GI Foods</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="added-count">0</div>
+                        <div class="stat-label">In Your Plan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="search-input" placeholder="Search for foods... (e.g., quinoa, paneer, salad)">
+                    <button class="search-btn" onclick="searchItems()">🔍 Search</button>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All Items</button>
+                    <button class="filter-btn" data-filter="low-gi">Low GI</button>
+                    <button class="filter-btn" data-filter="high-protein">High Protein</button>
+                    <button class="filter-btn" data-filter="high-fiber">High Fiber</button>
+                    <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+                    <button class="filter-btn" data-filter="vegan">Vegan</button>
+                    <button class="filter-btn" data-filter="low-carb">Low Carb</button>
+                </div>
+            </div>
+
+            <!-- Categories will be dynamically populated -->
+            <div id="categories-container"></div>
+            
+            <div id="no-results" class="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>No items found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+        </div>
+
+        <!-- Floating Cart -->
+        <div class="floating-cart" id="floating-cart" onclick="viewCart()">
+            <span>🛒 My Meal Plan</span>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="item-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCartModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">🛒 My Meal Plan</h2>
+                <p class="modal-subtitle">Items you've added to your plan</p>
+            </div>
+            <div id="cart-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Diet Items Database
+        const dietItems = {
+            proteins: [
+                {
+                    id: 'paneer',
+                    name: 'Paneer (Cottage Cheese)',
+                    category: 'Dairy Protein',
+                    calories: 265,
+                    protein: '18g',
+                    fat: '20g',
+                    carbs: '4g',
+                    fiber: '0g',
+                    gi: 27,
+                    tags: ['low-gi', 'high-protein', 'vegetarian'],
+                    benefits: [
+                        'Rich in calcium for strong bones',
+                        'High-quality protein for muscle maintenance',
+                        'Low glycemic index helps control blood sugar',
+                        'Contains conjugated linoleic acid (CLA)'
+                    ]
+                },
+                {
+                    id: 'chicken-breast',
+                    name: 'Chicken Breast (Grilled)',
+                    category: 'Lean Protein',
+                    calories: 165,
+                    protein: '31g',
+                    fat: '3.6g',
+                    carbs: '0g',
+                    fiber: '0g',
+                    gi: 0,
+                    tags: ['low-gi', 'high-protein', 'low-carb'],
+                    benefits: [
+                        'Excellent source of lean protein',
+                        'Zero carbs - perfect for low-carb diets',
+                        'Rich in B vitamins for energy metabolism',
+                        'Helps maintain muscle mass'
+                    ]
+                },
+                {
+                    id: 'moong-dal',
+                    name: 'Moong Dal (Yellow Lentils)',
+                    category: 'Plant Protein',
+                    calories: 180,
+                    protein: '12g',
+                    fat: '2g',
+                    carbs: '28g',
+                    fiber: '8g',
+                    gi: 28,
+                    tags: ['low-gi', 'high-protein', 'vegan', 'high-fiber'],
+                    benefits: [
+                        'Easy to digest plant protein',
+                        'High in dietary fiber for gut health',
+                        'Rich in folate and iron',
+                        'Helps lower cholesterol levels'
+                    ]
+                },
+                {
+                    id: 'eggs',
+                    name: 'Eggs (Boiled/Scrambled)',
+                    category: 'Complete Protein',
+                    calories: 155,
+                    protein: '13g',
+                    fat: '11g',
+                    carbs: '1g',
+                    fiber: '0g',
+                    gi: 0,
+                    tags: ['low-gi', 'high-protein', 'low-carb', 'vegetarian'],
+                    benefits: [
+                        'Contains all essential amino acids',
+                        'Rich in choline for brain health',
+                        'High in vitamins A, D, E, and B12',
+                        'Helps maintain healthy vision'
+                    ]
+                },
+                {
+                    id: 'fish',
+                    name: 'Salmon/Fish (Grilled)',
+                    category: 'Omega-3 Rich',
+                    calories: 206,
+                    protein: '22g',
+                    fat: '13g',
+                    carbs: '0g',
+                    fiber: '0g',
+                    gi: 0,
+                    tags: ['low-gi', 'high-protein', 'low-carb'],
+                    benefits: [
+                        'Excellent source of omega-3 fatty acids',
+                        'Supports heart and brain health',
+                        'Anti-inflammatory properties',
+                        'Rich in vitamin D and selenium'
+                    ]
+                },
+                {
+                    id: 'tofu',
+                    name: 'Tofu',
+                    category: 'Plant Protein',
+                    calories: 144,
+                    protein: '17g',
+                    fat: '9g',
+                    carbs: '3g',
+                    fiber: '2g',
+                    gi: 15,
+                    tags: ['low-gi', 'high-protein', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Complete plant-based protein',
+                        'Rich in calcium and iron',
+                        'Contains isoflavones for health',
+                        'Low in calories, high in nutrients'
+                    ]
+                }
+            ],
+            grains: [
+                {
+                    id: 'brown-rice',
+                    name: 'Brown Rice',
+                    category: 'Whole Grain',
+                    calories: 215,
+                    protein: '5g',
+                    fat: '1.6g',
+                    carbs: '45g',
+                    fiber: '3.5g',
+                    gi: 50,
+                    tags: ['high-fiber', 'vegan'],
+                    benefits: [
+                        'Rich in fiber for digestive health',
+                        'Contains manganese and selenium',
+                        'Helps regulate blood sugar better than white rice',
+                        'Provides sustained energy'
+                    ]
+                },
+                {
+                    id: 'quinoa',
+                    name: 'Quinoa (Cooked)',
+                    category: 'Ancient Grain',
+                    calories: 222,
+                    protein: '8g',
+                    fat: '3.6g',
+                    carbs: '39g',
+                    fiber: '5g',
+                    gi: 53,
+                    tags: ['high-protein', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Complete protein with all amino acids',
+                        'Gluten-free alternative to wheat',
+                        'High in magnesium and iron',
+                        'Rich in antioxidants'
+                    ]
+                },
+                {
+                    id: 'oats',
+                    name: 'Steel Cut Oats',
+                    category: 'Whole Grain',
+                    calories: 150,
+                    protein: '5g',
+                    fat: '2.5g',
+                    carbs: '27g',
+                    fiber: '4g',
+                    gi: 42,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'High in beta-glucan fiber',
+                        'Helps lower cholesterol',
+                        'Provides steady energy release',
+                        'Rich in antioxidants and minerals'
+                    ]
+                },
+                {
+                    id: 'whole-wheat-roti',
+                    name: 'Whole Wheat Roti',
+                    category: 'Indian Bread',
+                    calories: 80,
+                    protein: '3g',
+                    fat: '1g',
+                    carbs: '15g',
+                    fiber: '2g',
+                    gi: 45,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Traditional Indian staple food',
+                        'Good source of complex carbohydrates',
+                        'Contains B vitamins',
+                        'Provides dietary fiber'
+                    ]
+                },
+                {
+                    id: 'barley',
+                    name: 'Pearl Barley',
+                    category: 'Whole Grain',
+                    calories: 193,
+                    protein: '3.5g',
+                    fat: '0.7g',
+                    carbs: '44g',
+                    fiber: '6g',
+                    gi: 28,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Very high in soluble fiber',
+                        'Excellent for blood sugar control',
+                        'Supports digestive health',
+                        'Rich in vitamins and minerals'
+                    ]
+                }
+            ],
+            vegetables: [
+                {
+                    id: 'spinach',
+                    name: 'Spinach (Palak)',
+                    category: 'Leafy Green',
+                    calories: 23,
+                    protein: '2.9g',
+                    fat: '0.4g',
+                    carbs: '3.6g',
+                    fiber: '2.2g',
+                    gi: 15,
+                    tags: ['low-gi', 'high-fiber', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Extremely rich in iron',
+                        'High in vitamins A, C, and K',
+                        'Contains powerful antioxidants',
+                        'Supports eye health'
+                    ]
+                },
+                {
+                    id: 'broccoli',
+                    name: 'Broccoli',
+                    category: 'Cruciferous',
+                    calories: 55,
+                    protein: '3.7g',
+                    fat: '0.6g',
+                    carbs: '11g',
+                    fiber: '2.6g',
+                    gi: 10,
+                    tags: ['low-gi', 'high-fiber', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Rich in vitamin C and K',
+                        'Contains sulforaphane for cancer prevention',
+                        'Supports detoxification',
+                        'Good for heart health'
+                    ]
+                },
+                {
+                    id: 'cauliflower',
+                    name: 'Cauliflower',
+                    category: 'Cruciferous',
+                    calories: 25,
+                    protein: '2g',
+                    fat: '0.3g',
+                    carbs: '5g',
+                    fiber: '2g',
+                    gi: 15,
+                    tags: ['low-gi', 'high-fiber', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Low in calories, high in nutrients',
+                        'Good source of choline',
+                        'Anti-inflammatory properties',
+                        'Versatile for low-carb recipes'
+                    ]
+                },
+                {
+                    id: 'bell-peppers',
+                    name: 'Bell Peppers (Shimla Mirch)',
+                    category: 'Colorful Veggie',
+                    calories: 31,
+                    protein: '1g',
+                    fat: '0.3g',
+                    carbs: '6g',
+                    fiber: '2.1g',
+                    gi: 15,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Extremely high in vitamin C',
+                        'Rich in antioxidants',
+                        'Supports immune system',
+                        'Good for eye health'
+                    ]
+                },
+                {
+                    id: 'tomatoes',
+                    name: 'Tomatoes',
+                    category: 'Fruit-Vegetable',
+                    calories: 18,
+                    protein: '0.9g',
+                    fat: '0.2g',
+                    carbs: '3.9g',
+                    fiber: '1.2g',
+                    gi: 15,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'High in lycopene antioxidant',
+                        'Supports heart health',
+                        'Good source of vitamin C',
+                        'May help prevent certain cancers'
+                    ]
+                },
+                {
+                    id: 'cucumber',
+                    name: 'Cucumber (Kheera)',
+                    category: 'Hydrating Veggie',
+                    calories: 16,
+                    protein: '0.7g',
+                    fat: '0.1g',
+                    carbs: '3.6g',
+                    fiber: '0.5g',
+                    gi: 15,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Very hydrating (96% water)',
+                        'Low in calories',
+                        'Contains antioxidants',
+                        'Supports skin health'
+                    ]
+                },
+                {
+                    id: 'carrots',
+                    name: 'Carrots',
+                    category: 'Root Vegetable',
+                    calories: 41,
+                    protein: '0.9g',
+                    fat: '0.2g',
+                    carbs: '10g',
+                    fiber: '2.8g',
+                    gi: 39,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Excellent source of beta-carotene',
+                        'Supports eye health',
+                        'Rich in vitamin A',
+                        'Good for skin health'
+                    ]
+                },
+                {
+                    id: 'bitter-gourd',
+                    name: 'Bitter Gourd (Karela)',
+                    category: 'Medicinal Veggie',
+                    calories: 17,
+                    protein: '1g',
+                    fat: '0.2g',
+                    carbs: '3.7g',
+                    fiber: '2.8g',
+                    gi: 18,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Helps regulate blood sugar naturally',
+                        'Contains plant insulin compounds',
+                        'Rich in vitamin C',
+                        'Supports liver health'
+                    ]
+                },
+                {
+                    id: 'okra',
+                    name: 'Okra (Bhindi)',
+                    category: 'Green Vegetable',
+                    calories: 33,
+                    protein: '2g',
+                    fat: '0.2g',
+                    carbs: '7g',
+                    fiber: '3.2g',
+                    gi: 20,
+                    tags: ['low-gi', 'high-fiber', 'vegan', 'low-carb'],
+                    benefits: [
+                        'High in soluble fiber',
+                        'May help lower blood sugar',
+                        'Rich in antioxidants',
+                        'Supports digestive health'
+                    ]
+                }
+            ],
+            fruits: [
+                {
+                    id: 'apple',
+                    name: 'Apple (with skin)',
+                    category: 'Pome Fruit',
+                    calories: 95,
+                    protein: '0.5g',
+                    fat: '0.3g',
+                    carbs: '25g',
+                    fiber: '4.4g',
+                    gi: 36,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Rich in pectin fiber',
+                        'May improve heart health',
+                        'Contains antioxidants',
+                        'Supports weight management'
+                    ]
+                },
+                {
+                    id: 'berries',
+                    name: 'Mixed Berries',
+                    category: 'Berry Fruit',
+                    calories: 57,
+                    protein: '1g',
+                    fat: '0.5g',
+                    carbs: '14g',
+                    fiber: '3g',
+                    gi: 25,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Extremely high in antioxidants',
+                        'Low glycemic impact',
+                        'Supports brain health',
+                        'Anti-inflammatory properties'
+                    ]
+                },
+                {
+                    id: 'orange',
+                    name: 'Orange',
+                    category: 'Citrus',
+                    calories: 62,
+                    protein: '1.2g',
+                    fat: '0.2g',
+                    carbs: '15g',
+                    fiber: '3.1g',
+                    gi: 43,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Very high in vitamin C',
+                        'Supports immune system',
+                        'Rich in flavonoids',
+                        'May help prevent kidney stones'
+                    ]
+                },
+                {
+                    id: 'guava',
+                    name: 'Guava (Amrud)',
+                    category: 'Tropical',
+                    calories: 68,
+                    protein: '2.6g',
+                    fat: '1g',
+                    carbs: '14g',
+                    fiber: '5.4g',
+                    gi: 12,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'One of the highest fiber fruits',
+                        'Excellent for blood sugar control',
+                        'Rich in vitamin C and antioxidants',
+                        'Supports digestive health'
+                    ]
+                },
+                {
+                    id: 'papaya',
+                    name: 'Papaya',
+                    category: 'Tropical',
+                    calories: 43,
+                    protein: '0.5g',
+                    fat: '0.3g',
+                    carbs: '11g',
+                    fiber: '1.7g',
+                    gi: 60,
+                    tags: ['vegan'],
+                    benefits: [
+                        'Contains papain enzyme for digestion',
+                        'Rich in vitamins A and C',
+                        'Anti-inflammatory properties',
+                        'Supports skin health'
+                    ]
+                },
+                {
+                    id: 'watermelon',
+                    name: 'Watermelon',
+                    category: 'Melon',
+                    calories: 30,
+                    protein: '0.6g',
+                    fat: '0.2g',
+                    carbs: '8g',
+                    fiber: '0.4g',
+                    gi: 72,
+                    tags: ['vegan'],
+                    benefits: [
+                        'Very hydrating',
+                        'Low in calories',
+                        'Contains lycopene',
+                        'Good for heart health'
+                    ]
+                },
+                {
+                    id: 'pomegranate',
+                    name: 'Pomegranate (Anar)',
+                    category: 'Superfruit',
+                    calories: 83,
+                    protein: '1.7g',
+                    fat: '1.2g',
+                    carbs: '19g',
+                    fiber: '4g',
+                    gi: 35,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Extremely high in antioxidants',
+                        'May help lower blood pressure',
+                        'Anti-inflammatory effects',
+                        'Supports heart health'
+                    ]
+                },
+                {
+                    id: 'pear',
+                    name: 'Pear (Nashpati)',
+                    category: 'Pome Fruit',
+                    calories: 101,
+                    protein: '0.6g',
+                    fat: '0.2g',
+                    carbs: '27g',
+                    fiber: '5.5g',
+                    gi: 38,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Very high in fiber',
+                        'Supports gut health',
+                        'Good for weight management',
+                        'Rich in antioxidants'
+                    ]
+                }
+            ],
+            nuts: [
+                {
+                    id: 'almonds',
+                    name: 'Almonds (Badam)',
+                    category: 'Tree Nut',
+                    calories: 164,
+                    protein: '6g',
+                    fat: '14g',
+                    carbs: '6g',
+                    fiber: '3.5g',
+                    gi: 0,
+                    tags: ['low-gi', 'high-protein', 'high-fiber', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Rich in vitamin E',
+                        'Supports heart health',
+                        'May help lower cholesterol',
+                        'Good for brain health'
+                    ]
+                },
+                {
+                    id: 'walnuts',
+                    name: 'Walnuts (Akhrot)',
+                    category: 'Tree Nut',
+                    calories: 185,
+                    protein: '4.3g',
+                    fat: '18.5g',
+                    carbs: '3.9g',
+                    fiber: '1.9g',
+                    gi: 15,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'High in omega-3 fatty acids',
+                        'Supports brain health',
+                        'Anti-inflammatory properties',
+                        'May improve heart health'
+                    ]
+                },
+                {
+                    id: 'flaxseeds',
+                    name: 'Flaxseeds (Alsi)',
+                    category: 'Seed',
+                    calories: 151,
+                    protein: '5.2g',
+                    fat: '12g',
+                    carbs: '8.2g',
+                    fiber: '7.6g',
+                    gi: 35,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Extremely high in omega-3s',
+                        'Rich in lignans',
+                        'Supports digestive health',
+                        'May help lower blood pressure'
+                    ]
+                },
+                {
+                    id: 'chia-seeds',
+                    name: 'Chia Seeds',
+                    category: 'Seed',
+                    calories: 138,
+                    protein: '4.7g',
+                    fat: '8.7g',
+                    carbs: '12g',
+                    fiber: '10g',
+                    gi: 30,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'Very high in fiber',
+                        'Rich in omega-3s',
+                        'Provides sustained energy',
+                        'Supports bone health'
+                    ]
+                },
+                {
+                    id: 'pumpkin-seeds',
+                    name: 'Pumpkin Seeds',
+                    category: 'Seed',
+                    calories: 151,
+                    protein: '7g',
+                    fat: '13g',
+                    carbs: '5g',
+                    fiber: '1.7g',
+                    gi: 25,
+                    tags: ['low-gi', 'high-protein', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Rich in magnesium and zinc',
+                        'Supports prostate health',
+                        'Good for heart health',
+                        'May improve sleep quality'
+                    ]
+                },
+                {
+                    id: 'sunflower-seeds',
+                    name: 'Sunflower Seeds',
+                    category: 'Seed',
+                    calories: 165,
+                    protein: '5.8g',
+                    fat: '14g',
+                    carbs: '7g',
+                    fiber: '3g',
+                    gi: 20,
+                    tags: ['low-gi', 'high-fiber', 'vegan'],
+                    benefits: [
+                        'High in vitamin E',
+                        'Rich in selenium',
+                        'Supports immune system',
+                        'Anti-inflammatory properties'
+                    ]
+                },
+                {
+                    id: 'peanuts',
+                    name: 'Peanuts (Moongphali)',
+                    category: 'Legume',
+                    calories: 161,
+                    protein: '7.3g',
+                    fat: '14g',
+                    carbs: '4.6g',
+                    fiber: '2.4g',
+                    gi: 14,
+                    tags: ['low-gi', 'high-protein', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Good source of plant protein',
+                        'Rich in biotin and niacin',
+                        'Supports heart health',
+                        'May help with weight management'
+                    ]
+                },
+                {
+                    id: 'cashews',
+                    name: 'Cashews (Kaju)',
+                    category: 'Tree Nut',
+                    calories: 157,
+                    protein: '5.2g',
+                    fat: '12.4g',
+                    carbs: '9g',
+                    fiber: '0.9g',
+                    gi: 25,
+                    tags: ['low-gi', 'vegan'],
+                    benefits: [
+                        'Rich in copper and magnesium',
+                        'Supports bone health',
+                        'Good for heart health',
+                        'May boost immune function'
+                    ]
+                }
+            ],
+            beverages: [
+                {
+                    id: 'green-tea',
+                    name: 'Green Tea',
+                    category: 'Herbal Beverage',
+                    calories: 2,
+                    protein: '0g',
+                    fat: '0g',
+                    carbs: '0g',
+                    fiber: '0g',
+                    gi: 0,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Rich in antioxidants',
+                        'May improve brain function',
+                        'Supports metabolism',
+                        'Contains L-theanine for calm focus'
+                    ]
+                },
+                {
+                    id: 'black-coffee',
+                    name: 'Black Coffee',
+                    category: 'Beverage',
+                    calories: 2,
+                    protein: '0.3g',
+                    fat: '0g',
+                    carbs: '0g',
+                    fiber: '0g',
+                    gi: 0,
+                    tags: ['low-gi', 'vegan', 'low-carb'],
+                    benefits: [
+                        'Boosts metabolism',
+                        'Improves mental alertness',
+                        'Rich in antioxidants',
+                        'May reduce diabetes risk'
+                    ]
+                },
+                {
+                    id: 'coconut-water',
+                    name: 'Coconut Water',
+                    category: 'Natural Beverage',
+                    calories: 46,
+                    protein: '1.7g',
+                    fat: '0.5g',
+                    carbs: '9g',
+                    fiber: '2.6g',
+                    gi: 54,
+                    tags: ['vegan'],
+                    benefits: [
+                        'Natural electrolyte replenishment',
+                        'Hydrating and refreshing',
+                        'Rich in potassium',
+                        'Low in calories'
+                    ]
+                },
+                {
+                    id: 'buttermilk',
+                    name: 'Buttermilk (Chaas)',
+                    category: 'Dairy Beverage',
+                    calories: 40,
+                    protein: '3g',
+                    fat: '1g',
+                    carbs: '5g',
+                    fiber: '0g',
+                    gi: 27,
+                    tags: ['low-gi', 'vegetarian'],
+                    benefits: [
+                        'Probiotic-rich for gut health',
+                        'Aids digestion',
+                        'Cooling and refreshing',
+                        'Good source of calcium'
+                    ]
+                }
+            ]
+        };
+
+        // Global variables
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize the page
+        function init() {
+            renderAllCategories();
+            setupFilterButtons();
+            setupSearch();
+            updateCartCount();
+        }
+
+        // Render all categories
+        function renderAllCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+
+            const categories = [
+                { key: 'proteins', title: 'Proteins', icon: '🥚' },
+                { key: 'grains', title: 'Whole Grains & Carbs', icon: '🌾' },
+                { key: 'vegetables', title: 'Vegetables', icon: '🥬' },
+                { key: 'fruits', title: 'Fruits', icon: '🍎' },
+                { key: 'nuts', title: 'Nuts & Seeds', icon: '🥜' },
+                { key: 'beverages', title: 'Beverages', icon: '☕' }
+            ];
+
+            categories.forEach(cat => {
+                const items = filterItemsByCategory(dietItems[cat.key]);
+                if (items.length > 0) {
+                    container.innerHTML += createCategorySection(cat.key, cat.title, cat.icon, items);
+                }
+            });
+
+            // Show no results message if all categories are empty
+            const allEmpty = categories.every(cat => 
+                filterItemsByCategory(dietItems[cat.key]).length === 0
+            );
+            document.getElementById('no-results').style.display = allEmpty ? 'block' : 'none';
+        }
+
+        // Filter items by current filter
+        function filterItemsByCategory(items) {
+            if (currentFilter === 'all') return items;
+            return items.filter(item => item.tags.includes(currentFilter));
+        }
+
+        // Create category section HTML
+        function createCategorySection(key, title, icon, items) {
+            return `
+                <div class="category-section">
+                    <div class="category-header">
+                        <span class="category-icon">${icon}</span>
+                        <h3 class="category-title">${title}</h3>
+                        <span class="category-count">${items.length} items</span>
+                    </div>
+                    <div class="diet-items-grid" id="${key}-grid">
+                        ${items.map(item => createDietCard(item)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create diet item card
+        function createDietCard(item) {
+            const isAdded = cart.some(cartItem => cartItem.id === item.id);
+            const giClass = item.gi <= 55 ? 'low' : item.gi <= 69 ? 'medium' : 'high';
+            const giWidth = Math.min(item.gi, 100);
+            
+            return `
+                <div class="diet-item-card ${isAdded ? 'added' : ''}" onclick="viewItemDetail('${item.id}')" data-id="${item.id}">
+                    <div class="diet-item-header">
+                        <div>
+                            <div class="diet-item-title">${item.name}</div>
+                            <div class="diet-item-category">${item.category}</div>
+                        </div>
+                        <button class="add-to-plan-btn ${isAdded ? 'added' : ''}" 
+                                onclick="event.stopPropagation(); toggleCart('${item.id}')">
+                            ${isAdded ? '✓' : '+'}
+                        </button>
+                    </div>
+                    <div class="diet-nutrition-grid">
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${item.calories}</div>
+                            <div class="nutrition-label">Calories</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${item.protein}</div>
+                            <div class="nutrition-label">Protein</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${item.fat}</div>
+                            <div class="nutrition-label">Fat</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${item.carbs}</div>
+                            <div class="nutrition-label">Carbs</div>
+                        </div>
+                    </div>
+                    <div class="gi-indicator">
+                        <span class="gi-label ${giClass}">GI: ${item.gi}</span>
+                        <div class="gi-bar">
+                            <div class="gi-bar-fill ${giClass}" style="width: ${giWidth}%"></div>
+                        </div>
+                    </div>
+                    <div class="diet-item-tags">
+                        ${item.tags.map(tag => `<span class="diet-tag ${tag}">${formatTag(tag)}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Format tag name
+        function formatTag(tag) {
+            return tag.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+        }
+
+        // Setup filter buttons
+        function setupFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderAllCategories();
+                });
+            });
+        }
+
+        // Setup search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchItems();
+                }
+            });
+        }
+
+        // Search items
+        function searchItems() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            
+            if (!query) {
+                renderAllCategories();
+                return;
+            }
+
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+
+            let hasResults = false;
+
+            Object.keys(dietItems).forEach(categoryKey => {
+                const categoryData = {
+                    proteins: { title: 'Proteins', icon: '🥚' },
+                    grains: { title: 'Whole Grains & Carbs', icon: '🌾' },
+                    vegetables: { title: 'Vegetables', icon: '🥬' },
+                    fruits: { title: 'Fruits', icon: '🍎' },
+                    nuts: { title: 'Nuts & Seeds', icon: '🥜' },
+                    beverages: { title: 'Beverages', icon: '☕' }
+                }[categoryKey];
+
+                const filteredItems = dietItems[categoryKey].filter(item =>
+                    item.name.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query) ||
+                    item.tags.some(tag => tag.includes(query))
+                );
+
+                if (filteredItems.length > 0) {
+                    hasResults = true;
+                    container.innerHTML += createCategorySection(
+                        categoryKey,
+                        categoryData.title,
+                        categoryData.icon,
+                        filteredItems
+                    );
+                }
+            });
+
+            document.getElementById('no-results').style.display = hasResults ? 'none' : 'block';
+        }
+
+        // Toggle item in cart
+        function toggleCart(itemId) {
+            const existingIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (existingIndex > -1) {
+                cart.splice(existingIndex, 1);
+            } else {
+                // Find item in all categories
+                let foundItem = null;
+                for (let category in dietItems) {
+                    foundItem = dietItems[category].find(item => item.id === itemId);
+                    if (foundItem) break;
+                }
+                if (foundItem) {
+                    cart.push(foundItem);
+                }
+            }
+            
+            updateCartCount();
+            renderAllCategories();
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.length;
+            document.getElementById('cart-count').textContent = count;
+            document.getElementById('added-count').textContent = count;
+        }
+
+        // View item detail
+        function viewItemDetail(itemId) {
+            let item = null;
+            for (let category in dietItems) {
+                item = dietItems[category].find(i => i.id === itemId);
+                if (item) break;
+            }
+
+            if (!item) return;
+
+            const isAdded = cart.some(cartItem => cartItem.id === item.id);
+            const giClass = item.gi <= 55 ? 'low' : item.gi <= 69 ? 'medium' : 'high';
+            const giWidth = Math.min(item.gi, 100);
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="modal-header">
+                    <h2 class="modal-title">${item.name}</h2>
+                    <p class="modal-subtitle">${item.category}</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">📊 Nutritional Information (per 100g serving)</h3>
+                    <div class="nutrition-detail-grid">
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value">${item.calories}</div>
+                            <div class="nutrition-detail-label">Calories</div>
+                        </div>
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value">${item.protein}</div>
+                            <div class="nutrition-detail-label">Protein</div>
+                        </div>
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value">${item.fat}</div>
+                            <div class="nutrition-detail-label">Fat</div>
+                        </div>
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value">${item.carbs}</div>
+                            <div class="nutrition-detail-label">Carbs</div>
+                        </div>
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value">${item.fiber}</div>
+                            <div class="nutrition-detail-label">Fiber</div>
+                        </div>
+                        <div class="nutrition-detail-item">
+                            <div class="nutrition-detail-value ${giClass}">${item.gi}</div>
+                            <div class="nutrition-detail-label">Glycemic Index</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="gi-indicator">
+                        <span class="gi-label ${giClass}">GI: ${item.gi}</span>
+                        <div class="gi-bar">
+                            <div class="gi-bar-fill ${giClass}" style="width: ${giWidth}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">✨ Health Benefits</h3>
+                    <ul class="benefits-list">
+                        ${item.benefits.map(benefit => `<li class="benefit-item">${benefit}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3 class="detail-title">🏷️ Tags</h3>
+                    <div class="diet-item-tags">
+                        ${item.tags.map(tag => `<span class="diet-tag ${tag}">${formatTag(tag)}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="search-btn" onclick="toggleCart('${item.id}'); closeModal(); renderAllCategories();">
+                        ${isAdded ? '✓ Remove from Plan' : '+ Add to Meal Plan'}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('item-modal').classList.add('active');
+        }
+
+        // View cart
+        function viewCart() {
+            const cartBody = document.getElementById('cart-body');
+            
+            if (cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your meal plan is empty</h3>
+                        <p>Start adding diabetes-friendly foods to your plan!</p>
+                    </div>
+                `;
+            } else {
+                const totalCalories = cart.reduce((sum, item) => sum + item.calories, 0);
+                const totalProtein = cart.reduce((sum, item) => sum + parseFloat(item.protein), 0).toFixed(1);
+                
+                cartBody.innerHTML = `
+                    <div class="detail-section">
+                        <h3 class="detail-title">📊 Your Plan Summary</h3>
+                        <div class="nutrition-detail-grid">
+                            <div class="nutrition-detail-item">
+                                <div class="nutrition-detail-value">${cart.length}</div>
+                                <div class="nutrition-detail-label">Items</div>
+                            </div>
+                            <div class="nutrition-detail-item">
+                                <div class="nutrition-detail-value">${totalCalories}</div>
+                                <div class="nutrition-detail-label">Total Calories</div>
+                            </div>
+                            <div class="nutrition-detail-item">
+                                <div class="nutrition-detail-value">${totalProtein}g</div>
+                                <div class="nutrition-detail-label">Total Protein</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3 class="detail-title">🍽️ Items in Your Plan</h3>
+                        <div class="cart-list">
+                            ${cart.map(item => `
+                                <div class="cart-item">
+                                    <div class="cart-item-info">
+                                        <div class="cart-item-name">${item.name}</div>
+                                        <div class="cart-item-stats">${item.calories} cal • ${item.protein} protein • GI: ${item.gi}</div>
+                                    </div>
+                                    <button class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="search-btn" onclick="clearCart()">🗑️ Clear All</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('cart-modal').classList.add('active');
+        }
+
+        // Remove item from cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartCount();
+            viewCart();
+            renderAllCategories();
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (confirm('Are you sure you want to clear all items from your plan?')) {
+                cart = [];
+                updateCartCount();
+                closeCartModal();
+                renderAllCategories();
+            }
+        }
+
+        // Close modals
+        function closeModal() {
+            document.getElementById('item-modal').classList.remove('active');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.remove('active');
+        }
+
+        // Close modal on outside click
+        document.getElementById('item-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('cart-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeCartModal();
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Club - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem 1.5rem;
+            color: white;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-profile {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 1rem;
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .welcome-text p {
+            color: #666;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .primary-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.glucose {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .stat-icon.calories {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .stat-icon.steps {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .stat-icon.water {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stat-change.negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* AI Coach Section */
+        .ai-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-insights {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .insight-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .insight-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .insight-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Progress Charts */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .chart-canvas {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf0 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* Meal Tracker */
+        .meal-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .meal-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .meal-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .meal-item:hover {
+            background: #e9ecef;
+        }
+
+        .meal-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .meal-info {
+            flex: 1;
+        }
+
+        .meal-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .meal-details {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .meal-calories {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .diet-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .diet-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Community Feed */
+        .community-feed {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #667eea;
+        }
+
+        .feed-content {
+            flex: 1;
+        }
+
+        .feed-author {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .feed-time {
+            font-size: 0.8rem;
+            color: #999;
+            margin-left: 0.5rem;
+        }
+
+        .feed-text {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .feed-actions {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .feed-action {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .feed-action:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">💪 Fit Club</div>
+        
+        <div class="user-profile">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Arjun Singh" class="user-avatar">
+            <div class="user-name">Arjun Singh</div>
+            <div class="user-email">arjun.singh@email.com</div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="showSection('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="showSection('ai-coach')">
+                <span class="nav-icon">🤖</span>
+                <span>AI Coach</span>
+            </li>
+            <li class="nav-item" onclick="window.location.href='diet-items.html'">
+                <span class="nav-icon">🍽️</span>
+                <span>Meal Planner</span>
+            </li>
+            <li class="nav-item" onclick="showSection('workouts')">
+                <span class="nav-icon">💪</span>
+                <span>Workouts</span>
+            </li>
+            <li class="nav-item" onclick="showSection('progress')">
+                <span class="nav-icon">📈</span>
+                <span>Progress</span>
+            </li>
+            <li class="nav-item" onclick="showSection('community')">
+                <span class="nav-icon">👥</span>
+                <span>Community</span>
+            </li>
+            <li class="nav-item" onclick="showSection('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="welcome-text">
+                <h1>Hello, Arjun! 🌅</h1>
+                <p>Wednesday, October 22, 2025 • Your health journey continues</p>
+            </div>
+            <div class="top-actions">
+                <button class="action-btn primary-action" onclick="openAIChat()">💬 Ask AI Coach</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="glucose-value">142</div>
+                        <div class="stat-label">Blood Glucose (mg/dL)</div>
+                        <span class="stat-change positive">↓ 8 from yesterday</span>
+                    </div>
+                    <div class="stat-icon glucose">🩸</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="calories-value">1,240</div>
+                        <div class="stat-label">Calories Burned</div>
+                        <span class="stat-change positive">↑ 15% from average</span>
+                    </div>
+                    <div class="stat-icon calories">🔥</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="steps-value">7,842</div>
+                        <div class="stat-label">Steps Today</div>
+                        <span class="stat-change positive">↑ 78% of goal</span>
+                    </div>
+                    <div class="stat-icon steps">👟</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">6 / 8</div>
+                        <div class="stat-label">Water Intake (Glasses)</div>
+                        <span class="stat-change positive">Keep going!</span>
+                    </div>
+                    <div class="stat-icon water">💧</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Coach Insights -->
+        <div class="ai-section">
+            <div class="section-title">🤖 AI Coach Insights</div>
+            <div class="ai-insights">
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-badge">PATTERN DETECTED</span>
+                        <div class="insight-title">Post-Lunch Glucose Spike</div>
+                    </div>
+                    <div class="insight-text">
+                        Your glucose levels tend to spike 2 hours after lunch. Try a 15-minute walk after your meal or reduce your rice portion by 20%. This could help stabilize your levels by up to 30 mg/dL.
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-badge">RECOMMENDATION</span>
+                        <div class="insight-title">Perfect Time for Exercise</div>
+                    </div>
+                    <div class="insight-text">
+                        Based on your energy patterns, 5:30 PM is your optimal workout time. Your body shows peak performance and glucose utilization during this window. Schedule your yoga session accordingly.
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-badge">ACHIEVEMENT</span>
+                        <div class="insight-title">7-Day Streak! 🎉</div>
+                    </div>
+                    <div class="insight-text">
+                        Congratulations! You've maintained your fasting glucose below 120 mg/dL for 7 consecutive days. You're 85% more consistent than last month. Keep up this amazing progress!
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-badge">MEAL SUGGESTION</span>
+                        <div class="insight-title">Try: Moong Dal Chilla (Lentil Pancake)</div>
+                    </div>
+                    <div class="insight-text">
+                        Perfect for tomorrow's breakfast! Low GI (35), high protein (12g), and only 180 calories. This traditional recipe aligns perfectly with your macro targets and helps maintain stable glucose levels.
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <span class="insight-badge">HYDRATION ALERT</span>
+                        <div class="insight-title">Increase Water Intake</div>
+                    </div>
+                    <div class="insight-text">
+                        You're drinking 25% less water than optimal for your activity level. Proper hydration can improve insulin sensitivity by 15%. Try setting reminders every 90 minutes.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Charts -->
+        <div class="charts-section">
+            <div class="chart-card">
+                <div class="section-title">📈 Glucose Trend (7 Days)</div>
+                <div class="chart-canvas">Interactive glucose chart visualization</div>
+            </div>
+            <div class="chart-card">
+                <div class="section-title">🎯 Weekly Goals</div>
+                <div style="margin-top: 1rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="color: #666;">Exercise</span>
+                            <span style="color: #667eea; font-weight: 600;">89%</span>
+                        </div>
+                        <div style="background: #e0e7ff; height: 10px; border-radius: 10px; overflow: hidden;">
+                            <div style="width: 89%; height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="color: #666;">Meal Tracking</span>
+                            <span style="color: #667eea; font-weight: 600;">95%</span>
+                        </div>
+                        <div style="background: #e0e7ff; height: 10px; border-radius: 10px; overflow: hidden;">
+                            <div style="width: 95%; height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="color: #666;">Glucose Control</span>
+                            <span style="color: #667eea; font-weight: 600;">78%</span>
+                        </div>
+                        <div style="background: #e0e7ff; height: 10px; border-radius: 10px; overflow: hidden;">
+                            <div style="width: 78%; height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meal Tracker -->
+        <div class="meal-tracker">
+            <div class="section-title">🍽️ Today's Meals</div>
+            
+            <!-- Link to Diet Items Page -->
+            <a href="diet-items.html" class="diet-link">📋 Browse Full Diet Items Library →</a>
+            
+            <div class="meal-list">
+                <div class="meal-item">
+                    <div class="meal-icon">🌅</div>
+                    <div class="meal-info">
+                        <div class="meal-name">Breakfast: Oats Upma</div>
+                        <div class="meal-details">7:30 AM • Protein: 12g • Carbs: 45g • GI: 38</div>
+                    </div>
+                    <div class="meal-calories">285 cal</div>
+                </div>
+
+                <div class="meal-item">
+                    <div class="meal-icon">☀️</div>
+                    <div class="meal-info">
+                        <div class="meal-name">Lunch: Brown Rice + Dal + Sabzi</div>
+                        <div class="meal-details">1:00 PM • Protein: 18g • Carbs: 62g • GI: 42</div>
+                    </div>
+                    <div class="meal-calories">425 cal</div>
+                </div>
+
+                <div class="meal-item">
+                    <div class="meal-icon">🌙</div>
+                    <div class="meal-info">
+                        <div class="meal-name">Dinner: Planned</div>
+                        <div class="meal-details">AI suggests: Grilled Paneer + Roti + Salad</div>
+                    </div>
+                    <div class="meal-calories">380 cal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Feed -->
+        <div class="community-feed">
+            <div class="section-title">👥 Community Updates</div>
+
+            <div class="feed-item">
+                <img src="https://i.pravatar.cc/150?img=5" alt="Rajesh Kumar" class="feed-avatar">
+                <div class="feed-content">
+                    <div>
+                        <span class="feed-author">Rajesh Kumar</span>
+                        <span class="feed-time">2 hours ago</span>
+                    </div>
+                    <div class="feed-text">
+                        Just completed my first 5km walk! 🎉 My glucose stayed stable throughout. Thanks to the AI coach for the perfect timing suggestion!
+                    </div>
+                    <div class="feed-actions">
+                        <span class="feed-action">❤️ 24 likes</span>
+                        <span class="feed-action">💬 8 comments</span>
+                        <span class="feed-action">🔗 Share</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-item">
+                <img src="https://i.pravatar.cc/150?img=13" alt="Vikram Patel" class="feed-avatar">
+                <div class="feed-content">
+                    <div>
+                        <span class="feed-author">Vikram Patel</span>
+                        <span class="feed-time">5 hours ago</span>
+                    </div>
+                    <div class="feed-text">
+                        Tried the Moong Dal Chilla recipe today - absolutely delicious! 😋 My post-breakfast glucose was only 125. Sharing the recipe in comments!
+                    </div>
+                    <div class="feed-actions">
+                        <span class="feed-action">❤️ 42 likes</span>
+                        <span class="feed-action">💬 15 comments</span>
+                        <span class="feed-action">🔗 Share</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feed-item">
+                <img src="https://i.pravatar.cc/150?img=14" alt="Rohan Verma" class="feed-avatar">
+                <div class="feed-content">
+                    <div>
+                        <span class="feed-author">Rohan Verma</span>
+                        <span class="feed-time">1 day ago</span>
+                    </div>
+                    <div class="feed-text">
+                        HbA1c dropped from 8.2% to 6.4% in 3 months! 🙏 Couldn't have done it without this community's support. Never giving up!
+                    </div>
+                    <div class="feed-actions">
+                        <span class="feed-action">❤️ 156 likes</span>
+                        <span class="feed-action">💬 34 comments</span>
+                        <span class="feed-action">🔗 Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate real-time data updates
+        function updateStats() {
+            const glucose = document.getElementById('glucose-value');
+            const calories = document.getElementById('calories-value');
+            const steps = document.getElementById('steps-value');
+
+            setInterval(() => {
+                const currentGlucose = parseInt(glucose.textContent);
+                glucose.textContent = currentGlucose + Math.floor(Math.random() * 3 - 1);
+                
+                const currentCalories = parseInt(calories.textContent.replace(',', ''));
+                calories.textContent = (currentCalories + Math.floor(Math.random() * 10)).toLocaleString();
+                
+                const currentSteps = parseInt(steps.textContent.replace(',', ''));
+                steps.textContent = (currentSteps + Math.floor(Math.random() * 50)).toLocaleString();
+            }, 5000);
+        }
+
+        function showSection(section) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+            
+            alert(`Navigating to ${section}...`);
+        }
+
+        function openAIChat() {
+            const responses = [
+                "AI Coach: Great job on your glucose control today! Let's work on increasing your water intake. 💧",
+                "AI Coach: I noticed you walked more today. How about trying a light yoga session tomorrow? 🧘‍♀️",
+                "AI Coach: Your post-lunch spike can be reduced. Try eating slowly and add more fiber to your meals! 🥗",
+                "AI Coach: You're doing amazing! Keep up this consistency and you'll see great results! 💪"
+            ];
+            
+            const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+            alert(randomResponse);
+        }
+
+        // Initialize
+        updateStats();
+
+        // Add click animations
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-5px)';
+                }, 100);
+            });
+        });
+
+        // Simulate loading states
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.stat-value').forEach(el
